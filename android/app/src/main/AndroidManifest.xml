@@ -24,9 +24,13 @@
         android:localeConfig="@xml/locales_config"
         android:icon="@mipmap/ic_launcher"
         android:label="Brevier"
+        android:usesCleartextTraffic="true"
         android:supportsRtl="true"
         android:theme="@style/Theme.Brevier">
 
+        <!-- `usesCleartextTraffic`: страница по http и так читается ядром,
+         а WebDAV читателя (домашний сервер) часто живёт без сертификата;
+         адрес называет сам читатель в настройках. -->
         <!-- Одна активность на всё: вкладки, полка и настройки живут в ней,
              как в окне десктопа. Поворот экрана её не пересоздаёт — статья
              перекладывается под новую ширину, а не грузится заново. Смена
