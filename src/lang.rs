@@ -27,17 +27,19 @@ use std::sync::atomic::{AtomicU8, Ordering};
 pub enum Lang {
     En,
     Ru,
+    Es,
 }
 
 impl Lang {
     /// Все языки интерфейса; первый — исходный, на нём написан код.
-    pub const ALL: [Lang; 2] = [Lang::En, Lang::Ru];
+    pub const ALL: [Lang; 3] = [Lang::En, Lang::Ru, Lang::Es];
 
     /// Код языка — и для переносов (`typeset`), и для `<html lang>`.
     pub fn code(self) -> &'static str {
         match self {
             Lang::En => "en",
             Lang::Ru => "ru",
+            Lang::Es => "es",
         }
     }
 
@@ -51,6 +53,7 @@ impl Lang {
         match self {
             Lang::En => "English",
             Lang::Ru => "Русский",
+            Lang::Es => "Español",
         }
     }
 
@@ -59,13 +62,14 @@ impl Lang {
         match self {
             Lang::En => None,
             Lang::Ru => Some(include_str!("../po/ru.po")),
+            Lang::Es => Some(include_str!("../po/es.po")),
         }
     }
 
     /// Номер формы множественного числа для `n` (CLDR, целые).
     pub fn plural(self, n: u64) -> usize {
         match self {
-            Lang::En => usize::from(n != 1),
+            Lang::En | Lang::Es => usize::from(n != 1),
             Lang::Ru => {
                 let (ten, hundred) = (n % 10, n % 100);
                 if ten == 1 && hundred != 11 {
@@ -323,6 +327,8 @@ mod tests {
         assert_eq!(pick(["ru_RU.UTF-8", "en"]), Lang::Ru);
         assert_eq!(pick(["ru-RU"]), Lang::Ru);
         assert_eq!(pick(["de_DE.UTF-8", "ru", "C"]), Lang::Ru);
+        assert_eq!(pick(["es_ES.UTF-8", "en"]), Lang::Es);
+        assert_eq!(pick(["es-ES"]), Lang::Es);
         assert_eq!(pick(["de_DE.UTF-8", "C"]), Lang::En);
         assert_eq!(pick(["C"]), Lang::En);
         assert_eq!(pick([]), Lang::En);
@@ -392,6 +398,14 @@ msgstr ""
             "No such words, surely, in the catalog"
         );
         assert_eq!(trn_in(Lang::En, "{n} copy", "{n} copies", 3), "3 copies");
+    }
+
+    #[test]
+    fn the_spanish_catalog_reads() {
+        assert!(!Lang::Es.catalog().is_empty());
+        assert_eq!(tr_in(Lang::Es, "Reload"), "Recargar");
+        assert_eq!(trn_in(Lang::Es, "{n} comment", "{n} comments", 1), "{n} comentario".replace("{n}", "1"));
+        assert_eq!(trn_in(Lang::Es, "{n} comment", "{n} comments", 5), "5 comentarios");
     }
 
     #[test]
