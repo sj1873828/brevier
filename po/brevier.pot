@@ -1756,6 +1756,10 @@ msgid "The image did not fit in memory"
 msgstr ""
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Text to speech is not available on this phone"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Search or type an address"
 msgstr ""
 
@@ -1929,6 +1933,22 @@ msgid "Nothing to share"
 msgstr ""
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Stop reading"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Read aloud"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "TTS ON"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "TTS OFF"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Share this page's notes"
 msgstr ""
 
@@ -1946,6 +1966,10 @@ msgstr ""
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Removed from bookmarks"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "No text to read"
 msgstr ""
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt

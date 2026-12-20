@@ -1949,6 +1949,30 @@ msgid "Nothing to share"
 msgstr "Nada que compartir"
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Text to speech is not available on this phone"
+msgstr "La lectura en voz alta no está disponible en este teléfono"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Stop reading"
+msgstr "Detener la lectura"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Read aloud"
+msgstr "Leer en voz alta"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "TTS ON"
+msgstr "TTS ON"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "TTS OFF"
+msgstr "TTS OFF"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "No text to read"
+msgstr "No hay texto que leer"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Share this page's notes"
 msgstr "Compartir las notas de esta página"
 

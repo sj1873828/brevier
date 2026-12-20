@@ -85,6 +85,9 @@ class MainActivity : Activity(), ArticleHost {
     private var darkPaper = "warm"
     /** Карточки заметок под абзацами (#42): настройка, по умолчанию — да. */
     private var notesShown = true
+    /** TTS включён: двойное касание читает предложение (настройка телефона). */
+    private var tts = false
+    private val speech by lazy { Speech(this) { notice(tr("Text to speech is not available on this phone")) } }
     /** Насколько шапка уехала вверх: 0 — на месте, её рост — вся. */
     private var hidden = 0f
     private var barMotion: android.animation.ValueAnimator? = null
@@ -176,6 +179,7 @@ class MainActivity : Activity(), ArticleHost {
         paper = stored.optString("paper", "ivory")
         darkPaper = stored.optString("darkPaper", "warm")
         notesShown = stored.optBoolean("notes", true)
+        tts = getPreferences(MODE_PRIVATE).getBoolean("tts", false)
         assisted = assistance()
         images = stored.optBoolean("images", true)
         archive = stored.optBoolean("archive", true)
@@ -227,6 +231,11 @@ class MainActivity : Activity(), ArticleHost {
         val place = view?.takeIf { currentTab()?.shown != null }?.place()
         super.onConfigurationChanged(config)
         if (view != null && place != null) view.post { view.settle(place, 0f) }
+    }
+
+    override fun onDestroy() {
+        speech.shutdown()
+        super.onDestroy()
     }
 
     override fun onPause() {
@@ -1018,6 +1027,7 @@ class MainActivity : Activity(), ArticleHost {
      * вкладка только запоминает документ — нарисуется, когда её покажут.
      */
     private fun showDocument(tab: Tab, loaded: Loaded) {
+        if (tab == currentTab()) speech.stop()
         tab.loading = false
         tab.shown = loaded
         tab.title = loaded.title.ifEmpty { loaded.address }
@@ -2069,6 +2079,8 @@ class MainActivity : Activity(), ArticleHost {
         }
         menu.item(tr("History")) { newTab("brevier:history") }
         menu.item(tr("Bookmarks")) { newTab("brevier:bookmarks") }
+        menu.item(if (speech.speaking) tr("Stop reading") else tr("Read aloud")) { readPage() }
+        menu.item(if (tts) tr("TTS ON") else tr("TTS OFF")) { toggleTts() }
         menu.item(tr("Your notes")) { newTab("brevier:notes") }
         // Заметки — наружу (#42): эти и все.
         menu.item(tr("Share this page's notes")) { shareNotes(all = false) }
@@ -2204,6 +2216,45 @@ class MainActivity : Activity(), ArticleHost {
     }
 
     override fun turning(): Turning = if (assisted) Turning() else turning
+
+    override fun ttsOn(): Boolean = tts
+
+    /** Двойное касание при TTS: предложение под пальцем — голосом телефона. */
+    override fun readAt(offset: Int) {
+        val page = currentTab()?.shown?.page ?: return
+        val sentence = ArticleView.plain(Speech.sentenceAt(page.text, offset))
+        if (sentence.isBlank()) notice(tr("No text to read")) else speech.speak(sentence, Words.language)
+    }
+
+    /** «Leer en voz alta»: весь текст страницы, с таблицами на их местах; ещё раз — стоп. */
+    private fun readPage() {
+        if (speech.speaking) {
+            speech.stop()
+            return
+        }
+        val page = currentTab()?.shown?.page
+        if (page == null || page.text.isBlank()) {
+            notice(tr("No text to read"))
+            return
+        }
+        var text = page.text
+        // Текст таблиц живёт в ячейках, а не в тексте страницы: вставляем
+        // его на место знака таблицы, с конца, чтобы смещения не уехали.
+        for (table in page.blocks.filterIsInstance<Block.Table>().sortedByDescending { it.at }) {
+            val rows = table.rows.joinToString("\n") { row -> row.cells.joinToString(". ") { it.text } }
+            val at = table.at.coerceIn(0, text.length)
+            text = text.substring(0, at) + "\n" + rows + "\n" + text.substring(at)
+        }
+        speech.speak(ArticleView.plain(text), Words.language)
+    }
+
+    /** TTS ON/OFF: значение хранится на телефоне и переживает перезапуск. */
+    private fun toggleTts() {
+        tts = !tts
+        getPreferences(MODE_PRIVATE).edit().putBoolean("tts", tts).apply()
+        if (!tts) speech.stop()
+        notice(if (tts) tr("TTS ON") else tr("TTS OFF"))
+    }
 
     /**
      * Листнули за конец страницы (#55). Дальше листание само не уходит:

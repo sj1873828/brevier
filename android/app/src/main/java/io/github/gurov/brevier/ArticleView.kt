@@ -108,6 +108,12 @@ interface ArticleHost {
      * строкой уже прочитанное.
      */
     fun aboutToTurn()
+
+    /** Включён ли TTS: двойное касание читает предложение, листание касанием молчит. */
+    fun ttsOn(): Boolean
+
+    /** Двойное касание при включённом TTS: прочитать предложение под смещением. */
+    fun readAt(offset: Int)
 }
 
 /** Что делает касание текста при листании касанием (#55, #66). */
@@ -765,7 +771,7 @@ class ArticleView(context: Context, private val host: ArticleHost) : ScrollView(
                     if (abs(dx) >= context.dp(SWIPE_DP)) turn(forward = dx < 0)
                     return true
                 }
-                val tap = turning.taps && !gestureMoved && gestureCalm &&
+                val tap = turning.taps && !host.ttsOn() && !gestureMoved && gestureCalm &&
                     event.eventTime - gestureAt < ViewConfiguration.getLongPressTimeout()
                 if (tap && quietAt(event.x, event.y)) {
                     // Назад — треть у края, вперёд — остальное (как у Kindle
@@ -1471,6 +1477,10 @@ class ArticleView(context: Context, private val host: ArticleHost) : ScrollView(
         private var rawY = 0f
         private var downAt = 0L
         private var hadSelection = false
+        private var lastTapAt = 0L
+        private var lastTapX = 0f
+        private var lastTapY = 0f
+        private var pendingTap: Runnable? = null
 
         fun setup(metrics: Metrics, palette: Palette, fonts: Fonts) {
             setTextIsSelectable(true)
@@ -1551,14 +1561,37 @@ class ArticleView(context: Context, private val host: ArticleHost) : ScrollView(
                     val tap = abs(event.x - downX) < slop && abs(event.y - downY) < slop &&
                         event.eventTime - downAt < ViewConfiguration.getLongPressTimeout()
                     if (tap && !hadSelection) {
-                        val link = linkAt(event.x, event.y)
-                        if (link != null) {
-                            post { host.follow(link.target, false) }
+                        val slopTap = ViewConfiguration.get(context).scaledDoubleTapSlop
+                        val twice = host.ttsOn() && event.eventTime - lastTapAt in 1..DOUBLE_TAP_MS &&
+                            abs(event.x - lastTapX) < slopTap && abs(event.y - lastTapY) < slopTap
+                        if (twice) {
+                            // Второе касание отменяет действие первого (ссылку
+                            // или заметку) и читает предложение под пальцем.
+                            pendingTap?.let { removeCallbacks(it) }
+                            pendingTap = null
+                            lastTapAt = 0L
+                            offsetAt(event.x, event.y)?.let { offset -> post { host.readAt(offset) } }
                         } else {
-                            // Ссылка главнее: отмеченная ссылка открывается,
-                            // а заметка к ней — с полки.
-                            val note = offsetAt(event.x, event.y)?.let { noteAt(it) }
-                            if (note != null) post { host.noteMenu(note.id, rawX.toInt(), rawY.toInt()) }
+                            lastTapAt = event.eventTime
+                            lastTapX = event.x
+                            lastTapY = event.y
+                            val link = linkAt(event.x, event.y)
+                            val note = if (link == null) offsetAt(event.x, event.y)?.let { noteAt(it) } else null
+                            val act = Runnable {
+                                pendingTap = null
+                                // Ссылка главнее: отмеченная ссылка открывается,
+                                // а заметка к ней — с полки.
+                                if (link != null) host.follow(link.target, false)
+                                else if (note != null) host.noteMenu(note.id, rawX.toInt(), rawY.toInt())
+                            }
+                            // При включённом TTS первое касание ждёт второе:
+                            // иначе ссылка уходила бы раньше чтения.
+                            if (host.ttsOn() && (link != null || note != null)) {
+                                pendingTap = act
+                                postDelayed(act, DOUBLE_TAP_MS)
+                            } else if (link != null || note != null) {
+                                post(act)
+                            }
                         }
                     }
                 }
@@ -1683,6 +1716,9 @@ class ArticleView(context: Context, private val host: ArticleHost) : ScrollView(
 
         /** Выше скольких строк текста картинка заметки не встаёт: крупно — по нажатию. */
         const val PICTURE_LINES = 18f
+
+        /** Окно двойного касания для TTS, мс. */
+        private const val DOUBLE_TAP_MS = 350L
 
         /** Пункты меню выделения (#39): отметить и приписать. */
         private const val MARK = 0x4e01
