@@ -615,3 +615,4 @@ MIT OR Apache-2.0, at your option.
 
 The bundled fonts are under the SIL Open Font License; `assets/fonts/OFL-NotoSans.txt` and
 `assets/fonts/OFL-NotoSansMath.txt` must travel with any copy you distribute.
+
