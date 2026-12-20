@@ -17,6 +17,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.text.Editable
 import android.text.InputType
@@ -414,6 +415,14 @@ class MainActivity : Activity(), ArticleHost {
             browser = { askToBeBrowser() },
             typeChanged = { chosen -> changeType(chosen) },
             metricsOf = { chosen -> Metrics(this, type, type.zoomSteps[zoom], chosen) },
+            webDavChanged = { url, user, password ->
+                getPreferences(MODE_PRIVATE).edit()
+                    .putString("webdav_url", url).putString("webdav_user", user)
+                    .putString("webdav_password", password).apply()
+            },
+            webDavSave = { saveToWebDav() },
+            localChoose = { chooseLocalFolder() },
+            localSave = { saveToLocalFolder() },
         )
         root.addView(settings, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
 
@@ -2082,6 +2091,8 @@ class MainActivity : Activity(), ArticleHost {
         menu.item(if (speech.speaking) tr("Stop reading") else tr("Read aloud")) { readPage() }
         menu.item(if (tts) tr("TTS ON") else tr("TTS OFF")) { toggleTts() }
         menu.item(tr("Your notes")) { newTab("brevier:notes") }
+        menu.item(tr("Save to WebDAV")) { saveToWebDav() }
+        menu.item(tr("Save to local folder")) { saveToLocalFolder() }
         // Заметки — наружу (#42): эти и все.
         menu.item(tr("Share this page's notes")) { shareNotes(all = false) }
         menu.item(tr("Share all notes")) { shareNotes(all = true) }
@@ -2093,7 +2104,12 @@ class MainActivity : Activity(), ArticleHost {
 
     private fun showSettings() {
         showBar()
-        settings.show(palette, theme, images, archive, isBrowser(), reader, slideBar, notesShown, fullScreen, turning, ownAgent, agent)
+        val prefs = getPreferences(MODE_PRIVATE)
+        settings.show(
+            palette, theme, images, archive, isBrowser(), reader, slideBar, notesShown, fullScreen, turning, ownAgent, agent,
+            prefs.getString("webdav_url", "") ?: "", prefs.getString("webdav_user", "") ?: "",
+            prefs.getString("webdav_password", "") ?: "", localFolderName(),
+        )
     }
 
     /**
@@ -2219,33 +2235,57 @@ class MainActivity : Activity(), ArticleHost {
 
     override fun ttsOn(): Boolean = tts
 
-    /** Двойное касание при TTS: предложение под пальцем — голосом телефона. */
+    /** Двойное касание при TTS: предложение под пальцем — голосом, подсвеченным. */
     override fun readAt(offset: Int) {
-        val page = currentTab()?.shown?.page ?: return
-        val sentence = ArticleView.plain(Speech.sentenceAt(page.text, offset))
-        if (sentence.isBlank()) notice(tr("No text to read")) else speech.speak(sentence, Words.language)
+        val tab = currentTab() ?: return
+        val page = tab.shown?.page ?: return
+        val range = Speech.sentenceRange(page.text, offset)
+        val sentence = ArticleView.plain(page.text.substring(range.first, range.last + 1))
+        if (sentence.isBlank()) {
+            notice(tr("No text to read"))
+            return
+        }
+        val view = tab.view
+        view?.speechMark(range.first, range.last + 1)
+        speech.speak(sentence, Words.language) { view?.clearSpeechMark() }
     }
 
-    /** «Leer en voz alta»: весь текст страницы, с таблицами на их местах; ещё раз — стоп. */
+    /**
+     * «Leer en voz alta»: весь текст страницы по абзацам, таблицы на своих
+     * местах; звучащий абзац подсвечен и подведён на экран. Ещё раз — стоп.
+     */
     private fun readPage() {
         if (speech.speaking) {
             speech.stop()
             return
         }
-        val page = currentTab()?.shown?.page
+        val tab = currentTab() ?: return
+        val page = tab.shown?.page
         if (page == null || page.text.isBlank()) {
             notice(tr("No text to read"))
             return
         }
-        var text = page.text
-        // Текст таблиц живёт в ячейках, а не в тексте страницы: вставляем
-        // его на место знака таблицы, с конца, чтобы смещения не уехали.
-        for (table in page.blocks.filterIsInstance<Block.Table>().sortedByDescending { it.at }) {
-            val rows = table.rows.joinToString("\n") { row -> row.cells.joinToString(". ") { it.text } }
-            val at = table.at.coerceIn(0, text.length)
-            text = text.substring(0, at) + "\n" + rows + "\n" + text.substring(at)
+        // Куски — абзацы с их границами в тексте; таблица — кусок без
+        // границ: её текст живёт в ячейках, подсвечивать нечего.
+        val parts = mutableListOf<Pair<String, IntRange?>>()
+        var at = 0
+        for (paragraph in page.text.split('\n')) {
+            val clean = ArticleView.plain(paragraph)
+            if (clean.isNotBlank()) parts += clean to (at until at + paragraph.length)
+            at += paragraph.length + 1
         }
-        speech.speak(ArticleView.plain(text), Words.language)
+        for (table in page.blocks.filterIsInstance<Block.Table>()) {
+            val rows = table.rows.joinToString("\n") { row -> row.cells.joinToString(". ") { it.text } }
+            val place = parts.indexOfFirst { (_, range) -> range != null && range.first > table.at }
+            val part = ArticleView.plain(rows) to null
+            if (place < 0) parts += part else parts.add(place, part)
+        }
+        val view = tab.view
+        speech.speakParts(parts.map { it.first }, Words.language, { index ->
+            val range = parts.getOrNull(index)?.second
+            if (range != null) view?.speechMark(range.first, range.last + 1, scroll = true)
+            else view?.clearSpeechMark()
+        }) { view?.clearSpeechMark() }
     }
 
     /** TTS ON/OFF: значение хранится на телефоне и переживает перезапуск. */
@@ -2747,6 +2787,115 @@ class MainActivity : Activity(), ArticleHost {
      * архив, нет — просто текст. Читатель волен переименовать, и расширение
      * из диалога старше нашего.
      */
+    /**
+     * Страница файлом markdown во временном месте: имя предлагает ядро,
+     * расширение всегда `.md` — картинки в архив здесь не нужны.
+     * `null` — сохранять нечего или ядро отказало.
+     */
+    private fun pageMarkdown(): Pair<File, String>? {
+        val address = currentTab()?.shown?.address ?: return null
+        val suggested = Core.saveName(address) ?: return null
+        val name = suggested.removeSuffix(".zip").removeSuffix(".md") + ".md"
+        val temp = File(cacheDir, name)
+        val result = Core.save(address, temp.path)
+        if (!result.optBoolean("ok")) {
+            temp.delete()
+            return null
+        }
+        return temp to name
+    }
+
+    /** «Guardar WebDAV»: страница markdown — в папку сервера из настроек. */
+    private fun saveToWebDav() {
+        val prefs = getPreferences(MODE_PRIVATE)
+        val url = prefs.getString("webdav_url", "")?.trim() ?: ""
+        if (!url.startsWith("http://") && !url.startsWith("https://")) {
+            notice(tr("Set the WebDAV folder URL in Settings first"))
+            showSettings()
+            return
+        }
+        val user = prefs.getString("webdav_user", "") ?: ""
+        val password = prefs.getString("webdav_password", "") ?: ""
+        notice(tr("Saving…"))
+        App.work.execute {
+            val made = pageMarkdown()
+            val said = if (made == null) {
+                tr("Nothing to save yet")
+            } else try {
+                val (temp, name) = made
+                val code = WebDav.put(url, user, password, name, temp)
+                temp.delete()
+                if (code in 200..299) fillIn(tr("Saved to WebDAV as {name}"), "name" to name)
+                else fillIn(tr("Not saved to WebDAV: the server answered {code}"), "code" to code.toString())
+            } catch (failure: Throwable) {
+                made.first.delete()
+                tr("Not saved to WebDAV: the server did not answer")
+            }
+            main.post { notice(said) }
+        }
+    }
+
+    /** Выбрать папку на телефоне (SAF): право на запись переживает перезапуск. */
+    private fun chooseLocalFolder() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
+            addFlags(
+                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
+                    Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION,
+            )
+        }
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, LOCAL_FOLDER)
+        } catch (failure: ActivityNotFoundException) {
+            notice(tr("Not saved: there is no place to save files"))
+        }
+    }
+
+    /** Имя выбранной локальной папки для настроек; пусто — не выбрана. */
+    private fun localFolderName(): String {
+        val uri = getPreferences(MODE_PRIVATE).getString("local_folder", null)?.let { Uri.parse(it) } ?: return ""
+        return try {
+            val doc = DocumentsContract.buildDocumentUriUsingTree(uri, DocumentsContract.getTreeDocumentId(uri))
+            displayName(doc) ?: uri.lastPathSegment ?: ""
+        } catch (failure: Throwable) {
+            ""
+        }
+    }
+
+    /** Страница markdown — в выбранную папку телефона. */
+    private fun saveToLocalFolder() {
+        val stored = getPreferences(MODE_PRIVATE).getString("local_folder", null)
+        if (stored == null) {
+            notice(tr("Choose a local folder in Settings first"))
+            showSettings()
+            return
+        }
+        val tree = Uri.parse(stored)
+        notice(tr("Saving…"))
+        App.work.execute {
+            val made = pageMarkdown()
+            val said = if (made == null) {
+                tr("Nothing to save yet")
+            } else try {
+                val (temp, name) = made
+                val parent = DocumentsContract.buildDocumentUriUsingTree(
+                    tree, DocumentsContract.getTreeDocumentId(tree),
+                )
+                val target = DocumentsContract.createDocument(contentResolver, parent, "text/markdown", name)
+                    ?: throw IllegalStateException("no document")
+                contentResolver.openOutputStream(target)?.use { out ->
+                    temp.inputStream().use { it.copyTo(out) }
+                } ?: throw IllegalStateException("no stream")
+                temp.delete()
+                fillIn(tr("Saved as {name}"), "name" to name)
+            } catch (failure: Throwable) {
+                made.first.delete()
+                tr("Not saved: the write was interrupted")
+            }
+            main.post { notice(said) }
+        }
+    }
+
     private fun askWhereToSave() {
         val address = currentTab()?.shown?.address ?: run {
             notice(tr("Nothing to save yet"))
@@ -2798,6 +2947,24 @@ class MainActivity : Activity(), ArticleHost {
             pendingPicture = null
             val uri = data?.data
             if (resultCode != RESULT_OK || uri == null) file.delete() else putPicture(uri, file)
+            return
+        }
+        if (requestCode == LOCAL_FOLDER) {
+            val uri = data?.data
+            if (resultCode == RESULT_OK && uri != null) {
+                try {
+                    contentResolver.takePersistableUriPermission(
+                        uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                    )
+                } catch (failure: SecurityException) {
+                    // Право не дали надолго: папка всё равно запомнится,
+                    // запись честно откажет, когда право кончится.
+                }
+                getPreferences(MODE_PRIVATE).edit().putString("local_folder", uri.toString()).apply()
+                notice(fillIn(tr("Chosen folder: {name}"), "name" to localFolderName()))
+                if (settings.visibility == View.VISIBLE) showSettings()
+            }
             return
         }
         if (requestCode != SAVE) return
@@ -2998,6 +3165,7 @@ class MainActivity : Activity(), ArticleHost {
         private const val PICTURE = 3
         private const val NOTE_PICTURE = 4
         private const val COLORS = 5
+        private const val LOCAL_FOLDER = 6
         /** Файл своих цветов больше этого — не файл цветов. */
         private const val MAX_COLORS = 64 * 1024
 

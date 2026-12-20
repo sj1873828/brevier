@@ -1,7 +1,10 @@
 package io.github.gurov.brevier
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import java.util.Locale
 
 /**
@@ -14,7 +17,20 @@ class Speech(context: Context, private val unavailable: () -> Unit) {
     private var engine: TextToSpeech? = null
     private var ready = false
     private var failed = false
-    private var pending: Pair<String, String>? = null
+
+    /** Чтение, ждущее двигатель: куски, язык и кому сказать о ходе. */
+    private class Pending(
+        val parts: List<String>,
+        val language: String,
+        val onPart: (Int) -> Unit,
+        val onDone: () -> Unit,
+    )
+
+    private var pending: Pending? = null
+    private var reading: Pending? = null
+    private var generation = 0
+    private var left = 0
+    private val main = Handler(Looper.getMainLooper())
 
     /** Идёт ли чтение сейчас (или ждёт готовности двигателя). */
     val speaking: Boolean get() = pending != null || engine?.isSpeaking == true
@@ -24,50 +40,108 @@ class Speech(context: Context, private val unavailable: () -> Unit) {
      * останавливает прежнее. Длинный текст режется на куски по абзацам
      * и предложениям: у двигателя есть предел длины одной фразы.
      */
-    fun speak(text: String, language: String) {
-        val clean = text.trim()
-        if (clean.isEmpty()) return
-        pending = clean to language
+    fun speak(text: String, language: String, onDone: () -> Unit = {}) =
+        speakParts(listOf(text), language, {}, onDone)
+
+    /**
+     * Прочитать куски по порядку; `onPart` зовётся на главном потоке,
+     * когда кусок зазвучал (подсветить его), `onDone` — когда кончилось
+     * всё чтение или его остановили. Новое чтение останавливает прежнее,
+     * и его `onDone` уже не зовётся: подсветку нового не снять старому.
+     */
+    fun speakParts(parts: List<String>, language: String, onPart: (Int) -> Unit, onDone: () -> Unit) {
+        val clean = parts.map { it.trim() }.filter { it.isNotEmpty() }
+        if (clean.isEmpty()) {
+            onDone()
+            return
+        }
+        generation++
+        reading = null
+        pending = Pending(clean, language, onPart, onDone)
         val current = engine
         if (current == null) {
             engine = TextToSpeech(appContext) { status ->
                 ready = status == TextToSpeech.SUCCESS
                 failed = !ready
+                if (ready) listen()
                 val waiting = pending
-                if (ready && waiting != null) say(waiting.first, waiting.second)
+                if (ready && waiting != null) say(waiting)
                 else if (failed) {
                     pending = null
                     unavailable()
+                    waiting?.onDone?.invoke()
                 }
             }
         } else if (ready) {
-            say(clean, language)
+            say(pending!!)
         } else if (failed) {
+            val waiting = pending
             pending = null
             unavailable()
+            waiting?.onDone?.invoke()
         }
         // Двигатель ещё поднимается: `pending` прочитает его обратный вызов.
     }
 
-    private fun say(text: String, language: String) {
+    /** Ход чтения — вызывающему на главный поток: подсветка живёт там. */
+    private fun listen() {
+        engine?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) {
+                val at = utteranceId?.split('-')?.getOrNull(1)?.toIntOrNull() ?: return
+                val gen = generation
+                main.post { if (gen == generation) reading?.onPart?.invoke(at) }
+            }
+
+            override fun onDone(utteranceId: String?) = finished(utteranceId)
+
+            @Deprecated("Deprecated in Java")
+            override fun onError(utteranceId: String?) = finished(utteranceId)
+
+            override fun onError(utteranceId: String?, errorCode: Int) = finished(utteranceId)
+
+            private fun finished(utteranceId: String?) {
+                val gen = generation
+                main.post {
+                    val current = reading
+                    if (gen == generation && current != null && --left <= 0) {
+                        reading = null
+                        current.onDone()
+                    }
+                }
+            }
+        })
+    }
+
+    private fun say(waiting: Pending) {
         val current = engine ?: return
         pending = null
-        val locale = Locale.forLanguageTag(language)
+        reading = waiting
+        val locale = Locale.forLanguageTag(waiting.language)
         val set = current.setLanguage(locale)
         if (set == TextToSpeech.LANG_MISSING_DATA || set == TextToSpeech.LANG_NOT_SUPPORTED) {
             current.language = Locale.getDefault()
             unavailable()
         }
         current.stop()
-        chunks(text).forEachIndexed { index, chunk ->
-            val mode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-            current.speak(chunk, mode, null, "brevier-$index")
+        // Длинный кусок режется дальше, но номер у всех его частей один:
+        // подсветка стоит на куске, а не на фразе двигателя.
+        val pieces = waiting.parts.map { chunks(it) }
+        left = pieces.sumOf { it.size }
+        pieces.forEachIndexed { index, part ->
+            part.forEachIndexed { piece, chunk ->
+                val mode = if (index == 0 && piece == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+                current.speak(chunk, mode, null, "brevier-$index-$piece")
+            }
         }
     }
 
     fun stop() {
+        generation++
         pending = null
+        val current = reading
+        reading = null
         engine?.stop()
+        current?.onDone?.invoke()
     }
 
     fun shutdown() {
@@ -134,7 +208,13 @@ class Speech(context: Context, private val unavailable: () -> Unit) {
          * предложения. Не нашлось предложения — весь абзац.
          */
         fun sentenceAt(text: String, offset: Int): String {
-            if (text.isEmpty()) return ""
+            val range = sentenceRange(text, offset)
+            return text.substring(range.first, range.last + 1).trim()
+        }
+
+        /** То же предложение границами в тексте: его и подсвечивают при чтении. */
+        fun sentenceRange(text: String, offset: Int): IntRange {
+            if (text.isEmpty()) return 0..-1
             val at = offset.coerceIn(0, text.length - 1)
             var from = text.lastIndexOf('\n', at) + 1
             var to = text.indexOf('\n', at).let { if (it < 0) text.length else it }
@@ -151,7 +231,9 @@ class Speech(context: Context, private val unavailable: () -> Unit) {
                 index++
             }
             from = start
-            return text.substring(from, to).trim()
+            while (from < to && text[from].isWhitespace()) from++
+            while (to > from && text[to - 1].isWhitespace()) to--
+            return from until to
         }
     }
 }

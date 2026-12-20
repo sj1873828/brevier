@@ -807,6 +807,30 @@ class ArticleView(context: Context, private val host: ArticleHost) : ScrollView(
         }
     }
 
+    /**
+     * Подсветить читаемое вслух (TTS): предложение или абзац, пока звучит.
+     * Та же подложка, что у поиска; совпадения поиска на это время уходят
+     * и возвращаются, когда чтение кончится ([clearSpeechMark]).
+     */
+    fun speechMark(from: Int, to: Int, scroll: Boolean = false) {
+        val hits = listOf(Hit.Text(from, to))
+        for (view in proses) markView(view, hits, 0)
+        for (table in tables) table.mark(emptyList(), -1)
+        if (scroll) scrollToOffset(from, 0.3f)
+    }
+
+    /** Чтение кончилось: снять подсветку, поиску вернуть его совпадения. */
+    fun clearSpeechMark() {
+        val hits = marks
+        if (hits == null) {
+            for (view in proses) view.clearMarks()
+            for (table in tables) table.mark(emptyList(), -1)
+        } else {
+            for (view in proses) markView(view, hits, markHere)
+            for (table in tables) table.mark(hits, markHere)
+        }
+    }
+
     /** Подсветка совпадений в одном куске. */
     private fun markView(view: ProseView, hits: List<Hit>, here: Int) {
         view.clearMarks()

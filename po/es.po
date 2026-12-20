@@ -37,8 +37,10 @@ msgid "Archive"
 msgstr "Archivo"
 
 #: src/archive.rs
-msgid "Nothing here yet. Every page you read is kept here, as a Markdown file, so you can read it again even when the site is gone."
-msgstr "Aún no hay nada aquí. Cada página que lees se guarda aquí, como archivo Markdown, para que puedas volver a leerla aunque el sitio ya no exista."
+msgid ""
+"Nothing here yet. Every page you read is kept here, as a Markdown file, so you can read it again even when the site is gone."
+msgstr ""
+"Aún no hay nada aquí. Cada página que lees se guarda aquí, como archivo Markdown, para que puedas volver a leerla aunque el sitio ya no exista."
 
 #: src/archive.rs
 #: src/lib.rs
@@ -70,8 +72,10 @@ msgid "nowhere: there is no home folder"
 msgstr "en ninguna parte: no hay carpeta personal"
 
 #: src/archive.rs
-msgid "These are plain files in {place}, one per page, in Markdown: a `.md` copy opens in anything that reads text, and `lz4 -d` opens a `.md.lz4` one without Brevier. **Search what you've read**, in the menu, looks through them all, and so does `brevier:archive?q=` with your words in the address bar."
-msgstr "Son archivos normales en {place}, uno por página, en Markdown: una copia `.md` se abre en cualquier programa que lea texto, y `lz4 -d` abre una `.md.lz4` sin Brevier. **Buscar en lo que has leído**, en el menú, busca en todos ellos, y también `brevier:archive?q=` con tus palabras en la barra de direcciones."
+msgid ""
+"These are plain files in {place}, one per page, in Markdown: a `.md` copy opens in anything that reads text, and `lz4 -d` opens a `.md.lz4` one without Brevier. **Search what you've read**, in the menu, looks through them all, and so does `brevier:archive?q=` with your words in the address bar."
+msgstr ""
+"Son archivos normales en {place}, uno por página, en Markdown: una copia `.md` se abre en cualquier programa que lea texto, y `lz4 -d` abre una `.md.lz4` sin Brevier. **Buscar en lo que has leído**, en el menú, busca en todos ellos, y también `brevier:archive?q=` con tus palabras en la barra de direcciones."
 
 #: src/cache.rs
 msgid "a moment ago"
@@ -130,8 +134,10 @@ msgid "Brevier closed while opening this page"
 msgstr "Brevier se cerró al abrir esta página"
 
 #: src/failure.rs
-msgid "Last time, Brevier quit while it was opening this page or its pictures, so this time it waits for you. If it quits again, turn off Images in Settings and try once more, or open the page in your browser. Reporting the address helps fix it: github.com/gurov/brevier/issues."
-msgstr "La última vez, Brevier se cerró mientras abría esta página o sus imágenes, así que esta vez te espera a ti. Si se vuelve a cerrar, desactiva Imágenes en Ajustes e inténtalo otra vez, o abre la página en tu navegador. Comunicar la dirección ayuda a corregirlo: github.com/gurov/brevier/issues."
+msgid ""
+"Last time, Brevier quit while it was opening this page or its pictures, so this time it waits for you. If it quits again, turn off Images in Settings and try once more, or open the page in your browser. Reporting the address helps fix it: github.com/gurov/brevier/issues."
+msgstr ""
+"La última vez, Brevier se cerró mientras abría esta página o sus imágenes, así que esta vez te espera a ti. Si se vuelve a cerrar, desactiva Imágenes en Ajustes e inténtalo otra vez, o abre la página en tu navegador. Comunicar la dirección ayuda a corregirlo: github.com/gurov/brevier/issues."
 
 #: src/failure.rs
 msgid "Open it again"
@@ -150,32 +156,40 @@ msgid "That does not look like an address"
 msgstr "Eso no parece una dirección"
 
 #: src/failure.rs
-msgid "Brevier could not tell what to open: “{what}”. A full address looks like https://example.com/article."
-msgstr "Brevier no ha sabido qué abrir: «{what}». Una dirección completa tiene este aspecto: https://example.com/article."
+msgid ""
+"Brevier could not tell what to open: “{what}”. A full address looks like https://example.com/article."
+msgstr ""
+"Brevier no ha sabido qué abrir: «{what}». Una dirección completa tiene este aspecto: https://example.com/article."
 
 #: src/failure.rs
 msgid "Brevier does not open such addresses"
 msgstr "Brevier no abre direcciones así"
 
 #: src/failure.rs
-msgid "The “{scheme}:” scheme is not supported — Brevier speaks http and https only."
-msgstr "El esquema «{scheme}:» no está admitido: Brevier solo habla http y https."
+msgid ""
+"The “{scheme}:” scheme is not supported — Brevier speaks http and https only."
+msgstr ""
+"El esquema «{scheme}:» no está admitido: Brevier solo habla http y https."
 
 #: src/failure.rs
 msgid "The site's certificate is not trusted"
 msgstr "El certificado del sitio no es de confianza"
 
 #: src/failure.rs
-msgid "It is signed by an authority your operating system does not know. Brevier trusts the same roots as the rest of the system and never works around the check. If you do know that authority, install its root into the system."
-msgstr "Está firmado por una autoridad que tu sistema operativo no conoce. Brevier confía en las mismas raíces que el resto del sistema y nunca se salta la comprobación. Si conoces esa autoridad, instala su raíz en el sistema."
+msgid ""
+"It is signed by an authority your operating system does not know. Brevier trusts the same roots as the rest of the system and never works around the check. If you do know that authority, install its root into the system."
+msgstr ""
+"Está firmado por una autoridad que tu sistema operativo no conoce. Brevier confía en las mismas raíces que el resto del sistema y nunca se salta la comprobación. Si conoces esa autoridad, instala su raíz en el sistema."
 
 #: src/failure.rs
 msgid "The connection broke off"
 msgstr "La conexión se ha interrumpido"
 
 #: src/failure.rs
-msgid "The site hung up before the page arrived, twice. That is usually the network, not the page: try again in a moment."
-msgstr "El sitio ha colgado antes de que llegara la página, dos veces. Suele ser la red, no la página: inténtalo de nuevo dentro de un momento."
+msgid ""
+"The site hung up before the page arrived, twice. That is usually the network, not the page: try again in a moment."
+msgstr ""
+"El sitio ha colgado antes de que llegara la página, dos veces. Suele ser la red, no la página: inténtalo de nuevo dentro de un momento."
 
 #: src/failure.rs
 msgid "Could not connect"
@@ -190,16 +204,20 @@ msgid "The site would not let us in"
 msgstr "El sitio no nos ha dejado entrar"
 
 #: src/failure.rs
-msgid "The page is closed to visitors who are not logged in, or a bot filter turned us away. Brevier cannot log in — that is deliberate."
-msgstr "La página está cerrada a los visitantes que no han iniciado sesión, o un filtro antibots nos ha rechazado. Brevier no puede iniciar sesión: es deliberado."
+msgid ""
+"The page is closed to visitors who are not logged in, or a bot filter turned us away. Brevier cannot log in — that is deliberate."
+msgstr ""
+"La página está cerrada a los visitantes que no han iniciado sesión, o un filtro antibots nos ha rechazado. Brevier no puede iniciar sesión: es deliberado."
 
 #: src/failure.rs
 msgid "The hosting is counting our requests"
 msgstr "El alojamiento está contando nuestras peticiones"
 
 #: src/failure.rs
-msgid "Listing a directory asks the hosting's API, and GitHub allows sixty such requests an hour without a token. Everything else in a repository is read from the CDN, which has no limit — so files and READMEs still open. Wait a while for listings."
-msgstr "Listar una carpeta consulta la API del alojamiento, y GitHub permite sesenta peticiones así por hora sin token. Todo lo demás de un repositorio se lee desde la CDN, que no tiene límite, así que los archivos y los README se siguen abriendo. Espera un poco para los listados."
+msgid ""
+"Listing a directory asks the hosting's API, and GitHub allows sixty such requests an hour without a token. Everything else in a repository is read from the CDN, which has no limit — so files and READMEs still open. Wait a while for listings."
+msgstr ""
+"Listar una carpeta consulta la API del alojamiento, y GitHub permite sesenta peticiones así por hora sin token. Todo lo demás de un repositorio se lee desde la CDN, que no tiene límite, así que los archivos y los README se siguen abriendo. Espera un poco para los listados."
 
 #: src/failure.rs
 msgid "The page is not there"
@@ -214,8 +232,10 @@ msgid "Too often"
 msgstr "Demasiado a menudo"
 
 #: src/failure.rs
-msgid "The site asks you to wait: it has had more requests from your address than it is willing to take."
-msgstr "El sitio te pide que esperes: ha recibido más peticiones desde tu dirección de las que está dispuesto a aceptar."
+msgid ""
+"The site asks you to wait: it has had more requests from your address than it is willing to take."
+msgstr ""
+"El sitio te pide que esperes: ha recibido más peticiones desde tu dirección de las que está dispuesto a aceptar."
 
 #: src/failure.rs
 msgid "The site's server answers with an error"
@@ -238,8 +258,10 @@ msgid "This is not a page"
 msgstr "Esto no es una página"
 
 #: src/failure.rs
-msgid "The server sent “{kind}”. Brevier reads html, markdown, plain text and RSS, Atom or JSON feeds; PDF, video and images are work for the system browser."
-msgstr "El servidor ha enviado «{kind}». Brevier lee html, markdown, texto sin formato y fuentes RSS, Atom o JSON; los PDF, el vídeo y las imágenes son trabajo del navegador del sistema."
+msgid ""
+"The server sent “{kind}”. Brevier reads html, markdown, plain text and RSS, Atom or JSON feeds; PDF, video and images are work for the system browser."
+msgstr ""
+"El servidor ha enviado «{kind}». Brevier lee html, markdown, texto sin formato y fuentes RSS, Atom o JSON; los PDF, el vídeo y las imágenes son trabajo del navegador del sistema."
 
 #: src/failure.rs
 msgid "The page is too big"
@@ -254,16 +276,20 @@ msgid "The page is nested too deeply"
 msgstr "La página está anidada demasiado hondo"
 
 #: src/failure.rs
-msgid "Its markup goes more than {limit} levels deep. Real pages never do, so Brevier stops here rather than hang or crash."
-msgstr "Su marcado baja más de {limit} niveles. Las páginas reales nunca lo hacen, así que Brevier se detiene aquí en vez de quedarse colgado o cerrarse."
+msgid ""
+"Its markup goes more than {limit} levels deep. Real pages never do, so Brevier stops here rather than hang or crash."
+msgstr ""
+"Su marcado baja más de {limit} niveles. Las páginas reales nunca lo hacen, así que Brevier se detiene aquí en vez de quedarse colgado o cerrarse."
 
 #: src/failure.rs
 msgid "There is no article on this page"
 msgstr "En esta página no hay ningún artículo"
 
 #: src/failure.rs
-msgid "That is how sites assembled by JavaScript look, and pages with nothing to read but a form. Brevier shows an article or a list of links, or says plainly that there is neither."
-msgstr "Así se ven los sitios montados con JavaScript, y las páginas sin nada que leer salvo un formulario. Brevier muestra un artículo o una lista de enlaces, o dice claramente que no hay ninguno de los dos."
+msgid ""
+"That is how sites assembled by JavaScript look, and pages with nothing to read but a form. Brevier shows an article or a list of links, or says plainly that there is neither."
+msgstr ""
+"Así se ven los sitios montados con JavaScript, y las páginas sin nada que leer salvo un formulario. Brevier muestra un artículo o una lista de enlaces, o dice claramente que no hay ninguno de los dos."
 
 #: src/failure.rs
 msgid "Could not make sense of the page"
@@ -282,24 +308,30 @@ msgid "The search engine wants proof you are human"
 msgstr "El buscador quiere una prueba de que eres humano"
 
 #: src/failure.rs
-msgid "DuckDuckGo shows a puzzle instead of results to searches it takes for a bot — usually after several in a row. Brevier does not solve puzzles: open the search in your browser, or try again in a few minutes."
-msgstr "DuckDuckGo muestra un puzle en vez de resultados en las búsquedas que toma por un bot, normalmente después de varias seguidas. Brevier no resuelve puzles: abre la búsqueda en tu navegador, o inténtalo de nuevo dentro de unos minutos."
+msgid ""
+"DuckDuckGo shows a puzzle instead of results to searches it takes for a bot — usually after several in a row. Brevier does not solve puzzles: open the search in your browser, or try again in a few minutes."
+msgstr ""
+"DuckDuckGo muestra un puzle en vez de resultados en las búsquedas que toma por un bot, normalmente después de varias seguidas. Brevier no resuelve puzles: abre la búsqueda en tu navegador, o inténtalo de nuevo dentro de unos minutos."
 
 #: src/failure.rs
 msgid "The site lets in only browsers that run JavaScript"
 msgstr "El sitio solo deja entrar a navegadores que ejecutan JavaScript"
 
 #: src/failure.rs
-msgid "Instead of the page it sent a script that checks whether the client runs scripts — a bot filter, with nothing to read behind it yet. Brevier runs no JavaScript; your browser passes the check."
-msgstr "En vez de la página ha enviado un script que comprueba si el cliente ejecuta scripts: un filtro antibots, sin nada que leer detrás todavía. Brevier no ejecuta JavaScript; tu navegador supera la comprobación."
+msgid ""
+"Instead of the page it sent a script that checks whether the client runs scripts — a bot filter, with nothing to read behind it yet. Brevier runs no JavaScript; your browser passes the check."
+msgstr ""
+"En vez de la página ha enviado un script que comprueba si el cliente ejecuta scripts: un filtro antibots, sin nada que leer detrás todavía. Brevier no ejecuta JavaScript; tu navegador supera la comprobación."
 
 #: src/failure.rs
 msgid "The Wayback Machine has no copy"
 msgstr "La Wayback Machine no tiene copia"
 
 #: src/failure.rs
-msgid "It has not saved this page, or saved only errors in its place. In your browser it shows every visit it made to this address."
-msgstr "No ha guardado esta página, o solo ha guardado errores en su lugar. En tu navegador muestra todas las visitas que hizo a esta dirección."
+msgid ""
+"It has not saved this page, or saved only errors in its place. In your browser it shows every visit it made to this address."
+msgstr ""
+"No ha guardado esta página, o solo ha guardado errores en su lugar. En tu navegador muestra todas las visitas que hizo a esta dirección."
 
 #: src/failure.rs
 msgid "The image cannot be shown"
@@ -319,7 +351,8 @@ msgstr "Abrir tu copia"
 
 #: src/failure.rs
 msgid "The Wayback Machine at archive.org may have saved a copy."
-msgstr "La Wayback Machine, en archive.org, puede que haya guardado una copia."
+msgstr ""
+"La Wayback Machine, en archive.org, puede que haya guardado una copia."
 
 #: src/failure.rs
 msgid "Read the Wayback copy"
@@ -335,7 +368,8 @@ msgstr "Sin título"
 
 #: src/feed.rs
 msgid "In the feed's order, flat: the feed does not say who answers whom."
-msgstr "En el orden de la fuente, sin anidar: la fuente no dice quién responde a quién."
+msgstr ""
+"En el orden de la fuente, sin anidar: la fuente no dice quién responde a quién."
 
 #: src/feed.rs
 msgid "Anonymous"
@@ -360,8 +394,10 @@ msgstr "Fuente JSON"
 
 #: src/fetch.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "We recommend Brevier's own User-Agent. With another one, sites may show pages wrongly or not at all: many tell Brevier from a browser by more than this line, and a browser's name on a client that is not one looks like a bot. Meant for developers checking how a site answers."
-msgstr "Recomendamos el User-Agent propio de Brevier. Con otro, los sitios pueden mostrar las páginas mal o no mostrarlas: muchos distinguen Brevier de un navegador por algo más que esta línea, y el nombre de un navegador en un cliente que no lo es parece un bot. Pensado para desarrolladores que comprueban cómo responde un sitio."
+msgid ""
+"We recommend Brevier's own User-Agent. With another one, sites may show pages wrongly or not at all: many tell Brevier from a browser by more than this line, and a browser's name on a client that is not one looks like a bot. Meant for developers checking how a site answers."
+msgstr ""
+"Recomendamos el User-Agent propio de Brevier. Con otro, los sitios pueden mostrar las páginas mal o no mostrarlas: muchos distinguen Brevier de un navegador por algo más que esta línea, y el nombre de un navegador en un cliente que no lo es parece un bot. Pensado para desarrolladores que comprueban cómo responde un sitio."
 
 #: src/hosts/discourse.rs
 msgid "Discussion"
@@ -383,8 +419,10 @@ msgstr[0] "{n} respuesta"
 msgstr[1] "{n} respuestas"
 
 #: src/hosts/habr.rs
-msgid "They did not load with the article: [open the comments page]({address})."
-msgstr "No se han cargado con el artículo: [abre la página de comentarios]({address})."
+msgid ""
+"They did not load with the article: [open the comments page]({address})."
+msgstr ""
+"No se han cargado con el artículo: [abre la página de comentarios]({address})."
 
 #: src/hosts/hacker_news.rs
 #: src/hosts/lobsters.rs
@@ -408,8 +446,10 @@ msgid "In reply to"
 msgstr "En respuesta a"
 
 #: src/hosts/mastodon.rs
-msgid "The server gives a reader who is not signed in {count} replies at most: there may be more."
-msgstr "El servidor da a un lector que no ha iniciado sesión {count} respuestas como máximo: puede que haya más."
+msgid ""
+"The server gives a reader who is not signed in {count} replies at most: there may be more."
+msgstr ""
+"El servidor da a un lector que no ha iniciado sesión {count} respuestas como máximo: puede que haya más."
 
 #: src/hosts/mastodon.rs
 msgid "Image, marked sensitive"
@@ -429,7 +469,8 @@ msgstr "Adjunto"
 
 #: src/hosts/mastodon.rs
 msgid "The server did not give Brevier the replies to this post."
-msgstr "El servidor no le ha dado a Brevier las respuestas a esta publicación."
+msgstr ""
+"El servidor no le ha dado a Brevier las respuestas a esta publicación."
 
 #: src/hosts/thread.rs
 msgid "No replies yet"
@@ -635,8 +676,10 @@ msgid "No longer kept"
 msgstr "Ya no se guarda"
 
 #: src/lib.rs
-msgid "This copy is gone: a copy stays as long as its line in the [history](brevier:history), and a bookmark keeps the latest one."
-msgstr "Esta copia ya no está: una copia se mantiene mientras dure su línea en el [historial](brevier:history), y un marcador guarda la más reciente."
+msgid ""
+"This copy is gone: a copy stays as long as its line in the [history](brevier:history), and a bookmark keeps the latest one."
+msgstr ""
+"Esta copia ya no está: una copia se mantiene mientras dure su línea en el [historial](brevier:history), y un marcador guarda la más reciente."
 
 #: src/notes.rs
 msgid "Select some text first"
@@ -660,8 +703,10 @@ msgid "The picture could not be kept"
 msgstr "No se pudo guardar la imagen"
 
 #: src/notes.rs
-msgid "Nothing here yet. Select a passage in an article and choose **Highlight** to mark it, or **Note** to write a few words next to it. The page keeps its marks, and they are listed here and on the shelf."
-msgstr "Todavía no hay nada aquí. Selecciona un pasaje de un artículo y elige **Resaltar** para marcarlo, o **Nota** para escribir unas palabras junto a él. La página conserva sus marcas, y aparecen aquí y en la estantería."
+msgid ""
+"Nothing here yet. Select a passage in an article and choose **Highlight** to mark it, or **Note** to write a few words next to it. The page keeps its marks, and they are listed here and on the shelf."
+msgstr ""
+"Todavía no hay nada aquí. Selecciona un pasaje de un artículo y elige **Resaltar** para marcarlo, o **Nota** para escribir unas palabras junto a él. La página conserva sus marcas, y aparecen aquí y en la estantería."
 
 #: src/notes.rs
 #: src/store.rs
@@ -690,7 +735,8 @@ msgstr "Libro"
 
 #: src/outline.rs
 msgid "Your system's serif, 18 pt, justified, paragraphs indented"
-msgstr "La fuente serif de tu sistema, 18 pt, texto justificado, párrafos con sangría"
+msgstr ""
+"La fuente serif de tu sistema, 18 pt, texto justificado, párrafos con sangría"
 
 #: src/outline.rs
 msgid "Large print"
@@ -796,7 +842,8 @@ msgstr "Línea {number}: «[{other}]»: las secciones son [light] y [dark]."
 
 #: src/palette.rs
 msgid "Line {number}: a colour before [light] or [dark] belongs to neither."
-msgstr "Línea {number}: un color antes de [light] o [dark] no pertenece a ninguna de las dos."
+msgstr ""
+"Línea {number}: un color antes de [light] o [dark] no pertenece a ninguna de las dos."
 
 #: src/palette.rs
 msgid "Line {number}: a name and a colour, like “paper #1e1e2e”."
@@ -804,15 +851,18 @@ msgstr "Línea {number}: un nombre y un color, como «paper #1e1e2e»."
 
 #: src/palette.rs
 msgid "Line {number}: “{name}” is not one of Brevier's colours ({names})."
-msgstr "Línea {number}: «{name}» no es uno de los colores de Brevier ({names})."
+msgstr ""
+"Línea {number}: «{name}» no es uno de los colores de Brevier ({names})."
 
 #: src/palette.rs
 msgid "Line {number}: “{value}” is not a colour; write it as #rrggbb."
 msgstr "Línea {number}: «{value}» no es un color; escríbelo como #rrggbb."
 
 #: src/palette.rs
-msgid "In [{theme}], {what} reads at {ratio}:1; 4.5:1 is the least that WCAG asks for."
-msgstr "En [{theme}], {what} tiene un contraste de {ratio}:1; 4,5:1 es el mínimo que pide WCAG."
+msgid ""
+"In [{theme}], {what} reads at {ratio}:1; 4.5:1 is the least that WCAG asks for."
+msgstr ""
+"En [{theme}], {what} tiene un contraste de {ratio}:1; 4,5:1 es el mínimo que pide WCAG."
 
 #: src/palette.rs
 msgid "the text"
@@ -904,8 +954,10 @@ msgid "No README here — this is what the directory holds."
 msgstr "Aquí no hay README: esto es lo que contiene el directorio."
 
 #: src/repo.rs
-msgid "The hosting returned the first {count} entries; there may be more. [Open the directory on the hosting]({address})."
-msgstr "El servicio de alojamiento devolvió las primeras {count} entradas; puede que haya más. [Abrir el directorio en el servicio de alojamiento]({address})."
+msgid ""
+"The hosting returned the first {count} entries; there may be more. [Open the directory on the hosting]({address})."
+msgstr ""
+"El servicio de alojamiento devolvió las primeras {count} entradas; puede que haya más. [Abrir el directorio en el servicio de alojamiento]({address})."
 
 #: src/store.rs
 msgid "The history file"
@@ -913,15 +965,19 @@ msgstr "El archivo de historial"
 
 #: src/store.rs
 msgid "**History is not being saved.** {file} cannot be written."
-msgstr "**El historial no se está guardando.** No se puede escribir en {file}."
+msgstr ""
+"**El historial no se está guardando.** No se puede escribir en {file}."
 
 #: src/store.rs
 msgid "Nothing here yet. Pages you read show up on this list."
-msgstr "Todavía no hay nada aquí. Las páginas que leas aparecerán en esta lista."
+msgstr ""
+"Todavía no hay nada aquí. Las páginas que leas aparecerán en esta lista."
 
 #: src/store.rs
-msgid "This list is a plain text file: {file}. Delete a line to forget one page; Settings has a button that forgets them all."
-msgstr "Esta lista es un archivo de texto sin formato: {file}. Borra una línea para olvidar una página; en Ajustes hay un botón que las olvida todas."
+msgid ""
+"This list is a plain text file: {file}. Delete a line to forget one page; Settings has a button that forgets them all."
+msgstr ""
+"Esta lista es un archivo de texto sin formato: {file}. Borra una línea para olvidar una página; en Ajustes hay un botón que las olvida todas."
 
 #: src/store.rs
 msgid "Recently read"
@@ -932,12 +988,16 @@ msgid "All history…"
 msgstr "Todo el historial…"
 
 #: src/store.rs
-msgid "Nothing here yet. The star (**Ctrl+D** in the window) keeps the page you are reading; press it again to take the page off this list."
-msgstr "Todavía no hay nada aquí. La estrella (**Ctrl+D** en la ventana) guarda la página que estás leyendo; púlsala otra vez para quitar la página de esta lista."
+msgid ""
+"Nothing here yet. The star (**Ctrl+D** in the window) keeps the page you are reading; press it again to take the page off this list."
+msgstr ""
+"Todavía no hay nada aquí. La estrella (**Ctrl+D** en la ventana) guarda la página que estás leyendo; púlsala otra vez para quitar la página de esta lista."
 
 #: src/store.rs
-msgid "A bookmark keeps **your copy** of its page for good — the text as you last read it, even after you forget everything you have read."
-msgstr "Un marcador guarda **tu copia** de su página para siempre: el texto tal como lo leíste por última vez, incluso después de olvidar todo lo que has leído."
+msgid ""
+"A bookmark keeps **your copy** of its page for good — the text as you last read it, even after you forget everything you have read."
+msgstr ""
+"Un marcador guarda **tu copia** de su página para siempre: el texto tal como lo leíste por última vez, incluso después de olvidar todo lo que has leído."
 
 #: src/store.rs
 msgid "This list is a plain text file: {file}."
@@ -1036,8 +1096,10 @@ msgid "December"
 msgstr "diciembre"
 
 #: src/ui/drawing.rs
-msgid "Brevier closed before its window appeared last time, so it now draws without the graphics card."
-msgstr "Brevier se cerró antes de que apareciera su ventana la última vez, así que ahora se dibuja sin la tarjeta gráfica."
+msgid ""
+"Brevier closed before its window appeared last time, so it now draws without the graphics card."
+msgstr ""
+"Brevier se cerró antes de que apareciera su ventana la última vez, así que ahora se dibuja sin la tarjeta gráfica."
 
 #: src/ui/gtk.rs
 msgid "A list of links, not an article — pick one to read."
@@ -1048,8 +1110,10 @@ msgid "Served as Markdown by the site — the author's exact text."
 msgstr "El sitio lo sirve como Markdown: el texto exacto del autor."
 
 #: src/ui/gtk.rs
-msgid "Not secure: this page came over plain http, so anyone on the way can read and change it."
-msgstr "No es seguro: esta página llegó por http sin cifrar, así que cualquiera en el camino puede leerla y cambiarla."
+msgid ""
+"Not secure: this page came over plain http, so anyone on the way can read and change it."
+msgstr ""
+"No es seguro: esta página llegó por http sin cifrar, así que cualquiera en el camino puede leerla y cambiarla."
 
 #: src/ui/gtk.rs
 msgid "Search {engine} or type an address"
@@ -1130,8 +1194,10 @@ msgid "Paper"
 msgstr "Papel"
 
 #: src/ui/gtk.rs
-msgid "Ivory, white, grey or sepia, each with its own ink; in the dark theme, warm, grey or black. Each theme keeps its own. High contrast sets its own paper over any of them."
-msgstr "Marfil, blanco, gris o sepia, cada uno con su propia tinta; en el tema oscuro, cálido, gris o negro. Cada tema conserva el suyo. El contraste alto pone su propio papel por encima de cualquiera de ellos."
+msgid ""
+"Ivory, white, grey or sepia, each with its own ink; in the dark theme, warm, grey or black. Each theme keeps its own. High contrast sets its own paper over any of them."
+msgstr ""
+"Marfil, blanco, gris o sepia, cada uno con su propia tinta; en el tema oscuro, cálido, gris o negro. Cada tema conserva el suyo. El contraste alto pone su propio papel por encima de cualquiera de ellos."
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
@@ -1140,8 +1206,10 @@ msgstr "Contraste alto"
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Black ink on white paper, or white on black in the dark theme. Until you choose, Brevier follows your system's contrast setting."
-msgstr "Tinta negra sobre papel blanco, o blanca sobre negro en el tema oscuro. Hasta que elijas, Brevier sigue el ajuste de contraste de tu sistema."
+msgid ""
+"Black ink on white paper, or white on black in the dark theme. Until you choose, Brevier follows your system's contrast setting."
+msgstr ""
+"Tinta negra sobre papel blanco, o blanca sobre negro en el tema oscuro. Hasta que elijas, Brevier sigue el ajuste de contraste de tu sistema."
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
@@ -1150,8 +1218,10 @@ msgstr "Imágenes"
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Off means no decoding at all: after JavaScript is gone, the image decoder is the one serious attack surface left."
-msgstr "Desactivarlo significa que no se decodifica nada: una vez eliminado JavaScript, el decodificador de imágenes es la única superficie de ataque grave que queda."
+msgid ""
+"Off means no decoding at all: after JavaScript is gone, the image decoder is the one serious attack surface left."
+msgstr ""
+"Desactivarlo significa que no se decodifica nada: una vez eliminado JavaScript, el decodificador de imágenes es la única superficie de ataque grave que queda."
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
@@ -1165,16 +1235,20 @@ msgid "Keep a copy of every page you read"
 msgstr "Guarda una copia de cada página que lees"
 
 #: src/ui/gtk.rs
-msgid "Each article you read is kept as a Markdown file — your copy, next to the page in the history — so you can read it and search it even when the site is gone. Off: new pages are not kept; what is there stays."
-msgstr "Cada artículo que lees se guarda como un archivo Markdown —tu copia, junto a la página en el historial— para que puedas leerlo y buscar en él aunque el sitio ya no exista. Desactivado: las páginas nuevas no se guardan; lo que ya hay se queda."
+msgid ""
+"Each article you read is kept as a Markdown file — your copy, next to the page in the history — so you can read it and search it even when the site is gone. Off: new pages are not kept; what is there stays."
+msgstr ""
+"Cada artículo que lees se guarda como un archivo Markdown —tu copia, junto a la página en el historial— para que puedas leerlo y buscar en él aunque el sitio ya no exista. Desactivado: las páginas nuevas no se guardan; lo que ya hay se queda."
 
 #: src/ui/gtk.rs
 msgid "Keep the copies as plain files"
 msgstr "Guarda las copias como archivos sin comprimir"
 
 #: src/ui/gtk.rs
-msgid "Plain .md files that other programs can open — Obsidian, desktop search, another reader — at about twice the space. Off: compressed .md.lz4, which lz4 -d opens. Copies kept before stay as they are."
-msgstr "Archivos .md normales que otros programas pueden abrir —Obsidian, el buscador del escritorio, otro lector— ocupando aproximadamente el doble de espacio. Desactivado: .md.lz4 comprimidos, que abre lz4 -d. Las copias guardadas antes se quedan como están."
+msgid ""
+"Plain .md files that other programs can open — Obsidian, desktop search, another reader — at about twice the space. Off: compressed .md.lz4, which lz4 -d opens. Copies kept before stay as they are."
+msgstr ""
+"Archivos .md normales que otros programas pueden abrir —Obsidian, el buscador del escritorio, otro lector— ocupando aproximadamente el doble de espacio. Desactivado: .md.lz4 comprimidos, que abre lz4 -d. Las copias guardadas antes se quedan como están."
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
@@ -1182,8 +1256,10 @@ msgid "Forget everything you have read"
 msgstr "Olvida todo lo que has leído"
 
 #: src/ui/gtk.rs
-msgid "The list at brevier:history goes away, the address bar stops suggesting those pages, and the copies of what you read are deleted. Bookmarks and notes, with their copies, and open tabs stay."
-msgstr "La lista de brevier:history desaparece, la barra de direcciones deja de sugerir esas páginas y se borran las copias de lo que has leído. Los marcadores y las notas, con sus copias, y las pestañas abiertas se quedan."
+msgid ""
+"The list at brevier:history goes away, the address bar stops suggesting those pages, and the copies of what you read are deleted. Bookmarks and notes, with their copies, and open tabs stay."
+msgstr ""
+"La lista de brevier:history desaparece, la barra de direcciones deja de sugerir esas páginas y se borran las copias de lo que has leído. Los marcadores y las notas, con sus copias, y las pestañas abiertas se quedan."
 
 #: src/ui/gtk.rs
 msgid "Printing"
@@ -1194,24 +1270,30 @@ msgid "Link addresses at the end"
 msgstr "Direcciones de los enlaces al final"
 
 #: src/ui/gtk.rs
-msgid "On paper there is nothing to click: a link gets a small number, and its address is listed under the article."
-msgstr "En papel no hay nada en lo que hacer clic: un enlace lleva un número pequeño y su dirección aparece bajo el artículo."
+msgid ""
+"On paper there is nothing to click: a link gets a small number, and its address is listed under the article."
+msgstr ""
+"En papel no hay nada en lo que hacer clic: un enlace lleva un número pequeño y su dirección aparece bajo el artículo."
 
 #: src/ui/gtk.rs
 msgid "Your notes and highlights"
 msgstr "Tus notas y resaltados"
 
 #: src/ui/gtk.rs
-msgid "Highlights stay where they are, and your notes follow the article in a section of their own."
-msgstr "Los resaltados se quedan donde están y tus notas van después del artículo, en una sección propia."
+msgid ""
+"Highlights stay where they are, and your notes follow the article in a section of their own."
+msgstr ""
+"Los resaltados se quedan donde están y tus notas van después del artículo, en una sección propia."
 
 #: src/ui/gtk.rs
 msgid "Address, date and page numbers"
 msgstr "Dirección, fecha y números de página"
 
 #: src/ui/gtk.rs
-msgid "The first page names the address and the day, the others carry the title, and every page is numbered at the bottom."
-msgstr "La primera página indica la dirección y el día, las demás llevan el título y todas están numeradas al pie."
+msgid ""
+"The first page names the address and the day, the others carry the title, and every page is numbered at the bottom."
+msgstr ""
+"La primera página indica la dirección y el día, las demás llevan el título y todas están numeradas al pie."
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
@@ -1225,8 +1307,10 @@ msgstr "Tu propio User-Agent"
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Brevier tells every site that it is Brevier. On, it sends the line below instead."
-msgstr "Brevier le dice a cada sitio que es Brevier. Activado, envía en su lugar la línea de abajo."
+msgid ""
+"Brevier tells every site that it is Brevier. On, it sends the line below instead."
+msgstr ""
+"Brevier le dice a cada sitio que es Brevier. Activado, envía en su lugar la línea de abajo."
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
@@ -1249,8 +1333,10 @@ msgstr "Tipo de letra"
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Noto Sans comes with Brevier and looks the same everywhere. The others are whatever your system calls serif and sans."
-msgstr "Noto Sans viene con Brevier y se ve igual en todas partes. Las demás son las que tu sistema llama serif y sans."
+msgid ""
+"Noto Sans comes with Brevier and looks the same everywhere. The others are whatever your system calls serif and sans."
+msgstr ""
+"Noto Sans viene con Brevier y se ve igual en todas partes. Las demás son las que tu sistema llama serif y sans."
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
@@ -1258,8 +1344,10 @@ msgid "Size"
 msgstr "Tamaño"
 
 #: src/ui/gtk.rs
-msgid "Everything grows with it: headings, indents, code. Zoom stays on top, for this run only."
-msgstr "Todo crece con él: títulos, sangrías, código. El zoom queda por encima, solo en esta sesión."
+msgid ""
+"Everything grows with it: headings, indents, code. Zoom stays on top, for this run only."
+msgstr ""
+"Todo crece con él: títulos, sangrías, código. El zoom queda por encima, solo en esta sesión."
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
@@ -1268,7 +1356,8 @@ msgstr "Longitud de línea"
 
 #: src/ui/gtk.rs
 msgid "Kept in ems, so a line holds the same number of letters at any size."
-msgstr "Se guarda en em, así que una línea contiene el mismo número de letras con cualquier tamaño."
+msgstr ""
+"Se guarda en em, así que una línea contiene el mismo número de letras con cualquier tamaño."
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
@@ -1287,8 +1376,10 @@ msgstr "Espacio entre párrafos"
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Space between paragraphs, in lines. Or none, the way books do it: each new paragraph starts a little to the right instead."
-msgstr "Espacio entre párrafos, en líneas. O ninguno, como en los libros: cada párrafo nuevo empieza un poco a la derecha."
+msgid ""
+"Space between paragraphs, in lines. Or none, the way books do it: each new paragraph starts a little to the right instead."
+msgstr ""
+"Espacio entre párrafos, en líneas. O ninguno, como en los libros: cada párrafo nuevo empieza un poco a la derecha."
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
@@ -1297,16 +1388,20 @@ msgstr "Texto justificado"
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Even right edges. Bearable only with hyphenation, which Brevier does when the page names its language."
-msgstr "Bordes derechos parejos. Solo resulta llevadero con separación silábica, que Brevier hace cuando la página indica su idioma."
+msgid ""
+"Even right edges. Bearable only with hyphenation, which Brevier does when the page names its language."
+msgstr ""
+"Bordes derechos parejos. Solo resulta llevadero con separación silábica, que Brevier hace cuando la página indica su idioma."
 
 #: src/ui/gtk.rs
 msgid "Style"
 msgstr "Estilo"
 
 #: src/ui/gtk.rs
-msgid "Four ready-made looks; the sample below shows the one you pick. Fine-tune any of them further down."
-msgstr "Cuatro aspectos ya preparados; el ejemplo de abajo muestra el que elijas. Ajusta cualquiera de ellos en detalle más abajo."
+msgid ""
+"Four ready-made looks; the sample below shows the one you pick. Fine-tune any of them further down."
+msgstr ""
+"Cuatro aspectos ya preparados; el ejemplo de abajo muestra el que elijas. Ajusta cualquiera de ellos en detalle más abajo."
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
@@ -1320,8 +1415,10 @@ msgstr "La tipografía es tuya"
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Choose the face, the size, the length of the line and the space between lines once, and every page you open is set the same way: a news site, a blog, the documentation of a library."
-msgstr "Elige la fuente, el tamaño, la longitud de línea y el interlineado una vez, y cada página que abras se compondrá igual: un sitio de noticias, un blog, la documentación de una biblioteca."
+msgid ""
+"Choose the face, the size, the length of the line and the space between lines once, and every page you open is set the same way: a news site, a blog, the documentation of a library."
+msgstr ""
+"Elige la fuente, el tamaño, la longitud de línea y el interlineado una vez, y cada página que abras se compondrá igual: un sitio de noticias, un blog, la documentación de una biblioteca."
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
@@ -1344,12 +1441,16 @@ msgstr "Idioma"
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Menus, buttons and Brevier's own pages. Web pages keep their own language."
-msgstr "Menús, botones y las páginas propias de Brevier. Las páginas web conservan su propio idioma."
+msgid ""
+"Menus, buttons and Brevier's own pages. Web pages keep their own language."
+msgstr ""
+"Menús, botones y las páginas propias de Brevier. Las páginas web conservan su propio idioma."
 
 #: src/ui/gtk.rs
-msgid "Your own colours, one per line, like “paper #1e1e2e”, under [light] or [dark], in {path}. Each section joins the papers of its theme as “Your colours”; what you leave out comes from the paper and the ink."
-msgstr "Tus propios colores, uno por línea, como «paper #1e1e2e», bajo [light] o [dark], en {path}. Cada sección se une a los papeles de su tema como «Tus colores»; lo que dejes fuera viene del papel y la tinta."
+msgid ""
+"Your own colours, one per line, like “paper #1e1e2e”, under [light] or [dark], in {path}. Each section joins the papers of its theme as “Your colours”; what you leave out comes from the paper and the ink."
+msgstr ""
+"Tus propios colores, uno por línea, como «paper #1e1e2e», bajo [light] o [dark], en {path}. Cada sección se une a los papeles de su tema como «Tus colores»; lo que dejes fuera viene del papel y la tinta."
 
 #: src/ui/gtk.rs
 msgid "Create the file"
@@ -1486,8 +1587,10 @@ msgid "{title} — Brevier"
 msgstr "{title} — Brevier"
 
 #: src/ui/gtk.rs
-msgid "That step would not fit on this screen; a shorter line length in Settings makes room"
-msgstr "Ese paso no cabría en esta pantalla; una línea más corta en Ajustes deja sitio"
+msgid ""
+"That step would not fit on this screen; a shorter line length in Settings makes room"
+msgstr ""
+"Ese paso no cabría en esta pantalla; una línea más corta en Ajustes deja sitio"
 
 #: src/ui/gtk.rs
 #: android/app/src/main/java/io/github/gurov/brevier/ArticleView.kt
@@ -1776,6 +1879,10 @@ msgid "The image did not fit in memory"
 msgstr "La imagen no cabía en la memoria"
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Text to speech is not available on this phone"
+msgstr "La lectura en voz alta no está disponible en este teléfono"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Search or type an address"
 msgstr "Busca o escribe una dirección"
 
@@ -1949,10 +2056,6 @@ msgid "Nothing to share"
 msgstr "Nada que compartir"
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
-msgid "Text to speech is not available on this phone"
-msgstr "La lectura en voz alta no está disponible en este teléfono"
-
-#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Stop reading"
 msgstr "Detener la lectura"
 
@@ -1969,8 +2072,14 @@ msgid "TTS OFF"
 msgstr "TTS OFF"
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
-msgid "No text to read"
-msgstr "No hay texto que leer"
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Save to WebDAV"
+msgstr "Guardar WebDAV"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Save to local folder"
+msgstr "Guardar en carpeta local"
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Share this page's notes"
@@ -1982,7 +2091,8 @@ msgstr "Compartir todas las notas"
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Choose the browser in the system settings, under default apps"
-msgstr "Elige el navegador en los ajustes del sistema, en aplicaciones predeterminadas"
+msgstr ""
+"Elige el navegador en los ajustes del sistema, en aplicaciones predeterminadas"
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Kept in bookmarks"
@@ -1991,6 +2101,10 @@ msgstr "Guardado en marcadores"
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Removed from bookmarks"
 msgstr "Quitado de marcadores"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "No text to read"
+msgstr "No hay texto que leer"
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "The end of the page"
@@ -2023,12 +2137,39 @@ msgstr[0] "Tus colores están dentro, con {n} aviso en los ajustes"
 msgstr[1] "Tus colores están dentro, con {n} avisos en los ajustes"
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
-msgid "The list of pages goes away, the address bar stops suggesting them, and the copies of what you read are deleted. Bookmarks and notes, with their copies, and open tabs stay."
-msgstr "La lista de páginas desaparece, la barra de direcciones deja de sugerirlas y las copias de lo que has leído se borran. Los marcadores y las notas, con sus copias, y las pestañas abiertas se quedan."
+msgid ""
+"The list of pages goes away, the address bar stops suggesting them, and the copies of what you read are deleted. Bookmarks and notes, with their copies, and open tabs stay."
+msgstr ""
+"La lista de páginas desaparece, la barra de direcciones deja de sugerirlas y las copias de lo que has leído se borran. Los marcadores y las notas, con sus copias, y las pestañas abiertas se quedan."
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Set the WebDAV folder URL in Settings first"
+msgstr "Pon primero la URL de la carpeta WebDAV en Ajustes"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Saved to WebDAV as {name}"
+msgstr "Guardado en WebDAV como {name}"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Not saved to WebDAV: the server answered {code}"
+msgstr "No se guardó en WebDAV: el servidor respondió {code}"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Not saved to WebDAV: the server did not answer"
+msgstr "No se guardó en WebDAV: el servidor no respondió"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Choose a local folder in Settings first"
+msgstr "Elige primero una carpeta local en Ajustes"
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Links from other apps now open in Brevier"
 msgstr "Los enlaces de otras aplicaciones ahora se abren en Brevier"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Chosen folder: {name}"
+msgstr "Carpeta elegida: {name}"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Close the list"
@@ -2049,36 +2190,46 @@ msgid "Close settings"
 msgstr "Cerrar ajustes"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "The dark theme's paper: warm, grey, or black for OLED screens. The light theme keeps its own. High contrast sets its own paper over any of them."
-msgstr "El papel del tema oscuro: cálido, gris o negro para pantallas OLED. El tema claro conserva el suyo. El contraste alto pone su propio papel sobre cualquiera de ellos."
+msgid ""
+"The dark theme's paper: warm, grey, or black for OLED screens. The light theme keeps its own. High contrast sets its own paper over any of them."
+msgstr ""
+"El papel del tema oscuro: cálido, gris o negro para pantallas OLED. El tema claro conserva el suyo. El contraste alto pone su propio papel sobre cualquiera de ellos."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Ivory, white, grey or sepia; each comes with its own ink. The dark theme keeps its own. High contrast sets its own paper over any of them."
-msgstr "Marfil, blanco, gris o sepia; cada uno viene con su propia tinta. El tema oscuro conserva el suyo. El contraste alto pone su propio papel sobre cualquiera de ellos."
+msgid ""
+"Ivory, white, grey or sepia; each comes with its own ink. The dark theme keeps its own. High contrast sets its own paper over any of them."
+msgstr ""
+"Marfil, blanco, gris o sepia; cada uno viene con su propia tinta. El tema oscuro conserva el suyo. El contraste alto pone su propio papel sobre cualquiera de ellos."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Slide the bar away"
 msgstr "Deslizar la barra para ocultarla"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Reading down, the bar at the top moves out of the text's way as far as your finger goes; reading back up brings it back. Off: it stays put."
-msgstr "Al leer hacia abajo, la barra superior se aparta del texto tanto como avance tu dedo; al leer hacia arriba vuelve. Desactivado: se queda quieta."
+msgid ""
+"Reading down, the bar at the top moves out of the text's way as far as your finger goes; reading back up brings it back. Off: it stays put."
+msgstr ""
+"Al leer hacia abajo, la barra superior se aparta del texto tanto como avance tu dedo; al leer hacia arriba vuelve. Desactivado: se queda quieta."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Full screen"
 msgstr "Pantalla completa"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "While you read, the system's status and navigation bars go away and the bar at the top slides away with them. A swipe from the edge brings them back for a moment."
-msgstr "Mientras lees, las barras de estado y navegación del sistema desaparecen y la barra superior se desliza con ellas. Un deslizamiento desde el borde las trae de vuelta un momento."
+msgid ""
+"While you read, the system's status and navigation bars go away and the bar at the top slides away with them. A swipe from the edge brings them back for a moment."
+msgstr ""
+"Mientras lees, las barras de estado y navegación del sistema desaparecen y la barra superior se desliza con ellas. Un deslizamiento desde el borde las trae de vuelta un momento."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Notes under their paragraphs"
 msgstr "Notas bajo sus párrafos"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Your words and pictures stand right under the passage they belong to, set apart by a green rule. Off: only the highlight stays, and a tap on it shows the note."
-msgstr "Tus palabras e imágenes quedan justo bajo el pasaje al que pertenecen, separadas por una línea verde. Desactivado: solo queda el resaltado, y un toque sobre él muestra la nota."
+msgid ""
+"Your words and pictures stand right under the passage they belong to, set apart by a green rule. Off: only the highlight stays, and a tap on it shows the note."
+msgstr ""
+"Tus palabras e imágenes quedan justo bajo el pasaje al que pertenecen, separadas por una línea verde. Desactivado: solo queda el resaltado, y un toque sobre él muestra la nota."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Turning the page"
@@ -2089,8 +2240,10 @@ msgid "Tap to turn"
 msgstr "Tocar para pasar"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "A tap on the text turns a whole screen forward; on the left third, back. A tap in the middle shows the bar, and the very edges, where you hold the phone, do nothing. Links, pictures and notes work as before."
-msgstr "Un toque en el texto pasa una pantalla entera hacia delante; en el tercio izquierdo, hacia atrás. Un toque en el centro muestra la barra, y los bordes mismos, por donde sujetas el teléfono, no hacen nada. Los enlaces, las imágenes y las notas funcionan como antes."
+msgid ""
+"A tap on the text turns a whole screen forward; on the left third, back. A tap in the middle shows the bar, and the very edges, where you hold the phone, do nothing. Links, pictures and notes work as before."
+msgstr ""
+"Un toque en el texto pasa una pantalla entera hacia delante; en el tercio izquierdo, hacia atrás. Un toque en el centro muestra la barra, y los bordes mismos, por donde sujetas el teléfono, no hacen nada. Los enlaces, las imágenes y las notas funcionan como antes."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Left hand"
@@ -2105,28 +2258,36 @@ msgid "Swipe sideways"
 msgstr "Deslizar de lado"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Right to left turns forward, left to right back. Tables and code that scroll sideways still scroll."
-msgstr "De derecha a izquierda pasa hacia delante, de izquierda a derecha hacia atrás. Las tablas y el código que se desplazan de lado siguen desplazándose."
+msgid ""
+"Right to left turns forward, left to right back. Tables and code that scroll sideways still scroll."
+msgstr ""
+"De derecha a izquierda pasa hacia delante, de izquierda a derecha hacia atrás. Las tablas y el código que se desplazan de lado siguen desplazándose."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Volume keys"
 msgstr "Teclas de volumen"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Volume down turns forward, up back, while a page is open. Everywhere else they change the volume."
-msgstr "Bajar el volumen pasa hacia delante, subirlo hacia atrás, mientras una página está abierta. En cualquier otro sitio cambian el volumen."
+msgid ""
+"Volume down turns forward, up back, while a page is open. Everywhere else they change the volume."
+msgstr ""
+"Bajar el volumen pasa hacia delante, subirlo hacia atrás, mientras una página está abierta. En cualquier otro sitio cambian el volumen."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Default browser"
 msgstr "Navegador predeterminado"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Brevier is your browser: links from other apps open here, as new tabs. What needs JavaScript or a login goes on to your other browser — Open in your browser, in the menu."
-msgstr "Brevier es tu navegador: los enlaces de otras aplicaciones se abren aquí, como pestañas nuevas. Lo que necesita JavaScript o iniciar sesión pasa a tu otro navegador — Abrir en tu navegador, en el menú."
+msgid ""
+"Brevier is your browser: links from other apps open here, as new tabs. What needs JavaScript or a login goes on to your other browser — Open in your browser, in the menu."
+msgstr ""
+"Brevier es tu navegador: los enlaces de otras aplicaciones se abren aquí, como pestañas nuevas. Lo que necesita JavaScript o iniciar sesión pasa a tu otro navegador — Abrir en tu navegador, en el menú."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Links from other apps would open here, as new tabs. What needs JavaScript or a login goes on to your other browser — Open in your browser, in the menu."
-msgstr "Los enlaces de otras aplicaciones se abrirían aquí, como pestañas nuevas. Lo que necesita JavaScript o iniciar sesión pasa a tu otro navegador — Abrir en tu navegador, en el menú."
+msgid ""
+"Links from other apps would open here, as new tabs. What needs JavaScript or a login goes on to your other browser — Open in your browser, in the menu."
+msgstr ""
+"Los enlaces de otras aplicaciones se abrirían aquí, como pestañas nuevas. Lo que necesita JavaScript o iniciar sesión pasa a tu otro navegador — Abrir en tu navegador, en el menú."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Change"
@@ -2137,12 +2298,58 @@ msgid "Make default"
 msgstr "Hacer predeterminado"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Each article you read is kept as a compressed Markdown file — your copy, next to the page in the history — so you can read it and search it even when the site is gone. Off: new pages are not kept; what is there stays."
-msgstr "Cada artículo que lees se guarda como un archivo Markdown comprimido —tu copia, junto a la página en el historial— para que puedas leerlo y buscar en él incluso cuando el sitio ya no esté. Desactivado: las páginas nuevas no se guardan; lo que hay se queda."
+msgid ""
+"Each article you read is kept as a compressed Markdown file — your copy, next to the page in the history — so you can read it and search it even when the site is gone. Off: new pages are not kept; what is there stays."
+msgstr ""
+"Cada artículo que lees se guarda como un archivo Markdown comprimido —tu copia, junto a la página en el historial— para que puedas leerlo y buscar en él incluso cuando el sitio ya no esté. Desactivado: las páginas nuevas no se guardan; lo que hay se queda."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "The list at brevier:history goes away, the address bar stops suggesting those pages, and the copies of what you read are deleted. Bookmarks, with their copies, and open tabs stay."
-msgstr "La lista de brevier:history desaparece, la barra de direcciones deja de sugerir esas páginas y las copias de lo que has leído se borran. Los marcadores, con sus copias, y las pestañas abiertas se quedan."
+msgid ""
+"The list at brevier:history goes away, the address bar stops suggesting those pages, and the copies of what you read are deleted. Bookmarks, with their copies, and open tabs stay."
+msgstr ""
+"La lista de brevier:history desaparece, la barra de direcciones deja de sugerir esas páginas y las copias de lo que has leído se borran. Los marcadores, con sus copias, y las pestañas abiertas se quedan."
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Saving pages"
+msgstr "Guardar páginas"
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid ""
+"Save the page you are reading as Markdown, to a folder on your own WebDAV server or to a folder on this phone."
+msgstr "Guarda la página que estás leyendo en Markdown, en una carpeta de tu servidor WebDAV o en una carpeta de este teléfono."
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "WebDAV folder URL"
+msgstr "URL de la carpeta WebDAV"
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "WebDAV user"
+msgstr "Usuario WebDAV"
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "WebDAV password"
+msgstr "Contraseña WebDAV"
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid ""
+"The page as a Markdown file in the folder above. The password stays in the app's private storage on this phone."
+msgstr "La página como archivo Markdown en la carpeta de arriba. La contraseña queda en el almacenamiento privado de la aplicación en este teléfono."
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Local folder"
+msgstr "Carpeta local"
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "No folder chosen yet. Android will ask for permission to write there."
+msgstr "Aún no hay carpeta elegida. Android pedirá permiso para escribir ahí."
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Choose folder"
+msgstr "Elegir carpeta"
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "The page as a Markdown file in the chosen folder on this phone."
+msgstr "La página como archivo Markdown en la carpeta elegida de este teléfono."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "{name}: {note}"
@@ -2150,7 +2357,8 @@ msgstr "{name}: {note}"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Four ready-made looks; the sample below shows the one you pick."
-msgstr "Cuatro aspectos ya preparados; la muestra de abajo enseña el que elijas."
+msgstr ""
+"Cuatro aspectos ya preparados; la muestra de abajo enseña el que elijas."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Hide"
@@ -2162,23 +2370,31 @@ msgstr "Mostrar"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Face, size, line length, spacing and justified text, one by one."
-msgstr "Fuente, tamaño, longitud de línea, espaciado y texto justificado, uno por uno."
+msgstr ""
+"Fuente, tamaño, longitud de línea, espaciado y texto justificado, uno por uno."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Headings and code grow with it; the margins stay narrow, so the text keeps the screen. Zoom stays on top, for this run only."
-msgstr "Los títulos y el código crecen con él; los márgenes siguen estrechos, así que el texto conserva la pantalla. El zoom se mantiene encima, solo para esta vez."
+msgid ""
+"Headings and code grow with it; the margins stay narrow, so the text keeps the screen. Zoom stays on top, for this run only."
+msgstr ""
+"Los títulos y el código crecen con él; los márgenes siguen estrechos, así que el texto conserva la pantalla. El zoom se mantiene encima, solo para esta vez."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "Kept in ems, so a line holds the same number of letters at any size. On a phone the screen is usually narrower."
-msgstr "Se guarda en em, así que una línea tiene el mismo número de letras a cualquier tamaño. En un teléfono la pantalla suele ser más estrecha."
+msgid ""
+"Kept in ems, so a line holds the same number of letters at any size. On a phone the screen is usually narrower."
+msgstr ""
+"Se guarda en em, así que una línea tiene el mismo número de letras a cualquier tamaño. En un teléfono la pantalla suele ser más estrecha."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
-msgid "A file of your own colours, one per line, like “paper #1e1e2e”, under [light] or [dark]. Each section joins the papers of its theme; what you leave out comes from the paper and the ink."
-msgstr "Un archivo con tus propios colores, uno por línea, como “paper #1e1e2e”, bajo [light] o [dark]. Cada sección se une a los papeles de su tema; lo que dejes fuera viene del papel y la tinta."
+msgid ""
+"A file of your own colours, one per line, like “paper #1e1e2e”, under [light] or [dark]. Each section joins the papers of its theme; what you leave out comes from the paper and the ink."
+msgstr ""
+"Un archivo con tus propios colores, uno por línea, como “paper #1e1e2e”, bajo [light] o [dark]. Cada sección se une a los papeles de su tema; lo que dejes fuera viene del papel y la tinta."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Under Paper, as “Your colours”. Replace takes another file instead."
-msgstr "En Papel, como “Tus colores”. Reemplazar toma otro archivo en su lugar."
+msgstr ""
+"En Papel, como “Tus colores”. Reemplazar toma otro archivo en su lugar."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Choose a file"

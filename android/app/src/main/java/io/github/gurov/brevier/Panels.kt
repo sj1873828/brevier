@@ -701,6 +701,10 @@ class SettingsPage(
     private val browser: () -> Unit,
     private val typeChanged: (ReaderType) -> Unit,
     private val metricsOf: (ReaderType) -> Metrics,
+    private val webDavChanged: (url: String, user: String, password: String) -> Unit,
+    private val webDavSave: () -> Unit,
+    private val localChoose: () -> Unit,
+    private val localSave: () -> Unit,
 ) : ScrollView(context) {
     private val column = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private var dark = false
@@ -720,6 +724,7 @@ class SettingsPage(
         palette: Palette, theme: Theme, images: Boolean, archive: Boolean, isBrowser: Boolean, reader: ReaderType,
         slideBar: Boolean, notes: Boolean, fullScreen: Boolean, turning: Turning,
         ownAgent: Boolean, agent: String,
+        webDavUrl: String, webDavUser: String, webDavPassword: String, localFolder: String,
     ) {
         this.dark = theme.dark
         this.theme = theme
@@ -835,8 +840,79 @@ class SettingsPage(
             tr("The list at brevier:history goes away, the address bar stops suggesting those pages, and the copies of what you read are deleted. Bookmarks, with their copies, and open tabs stay."),
             button(tr("Forget"), 0xffb3261e.toInt(), palette) { forget() }, palette,
         ))
+        savingSection(palette, webDavUrl, webDavUser, webDavPassword, localFolder)
         developerSection(palette, ownAgent, agent)
         visibility = VISIBLE
+    }
+
+    /**
+     * Куда сохранять страницы в markdown: папка на сервере читателя по
+     * WebDAV (http разрешён — домашний сервер часто без сертификата)
+     * и папка на самом телефоне. Пароль живёт в приватных настройках
+     * приложения; адрес и имя — там же, полями ниже.
+     */
+    private fun savingSection(palette: Palette, url: String, user: String, password: String, localFolder: String) {
+        var address = url
+        var name = user
+        var secret = password
+        fun changed() = webDavChanged(address, name, secret)
+        column.addView(section(tr("Saving pages"), palette))
+        column.addView(context.label(
+            tr("Save the page you are reading as Markdown, to a folder on your own WebDAV server or to a folder on this phone."),
+            fonts, palette.dim, 13f,
+        ).apply { setPadding(0, context.dp(4f), 0, context.dp(8f)) })
+        column.addView(field(palette, tr("WebDAV folder URL"), address, "http://192.168.1.10/dav/notas") {
+            address = it; changed()
+        })
+        column.addView(field(palette, tr("WebDAV user"), name, "") { name = it; changed() })
+        column.addView(field(palette, tr("WebDAV password"), secret, "", password = true) { secret = it; changed() })
+        column.addView(row(
+            tr("Save to WebDAV"),
+            tr("The page as a Markdown file in the folder above. The password stays in the app's private storage on this phone."),
+            button(tr("Save to WebDAV"), palette.ink, palette) { webDavSave() }, palette,
+        ))
+        column.addView(row(
+            tr("Local folder"),
+            if (localFolder.isEmpty()) tr("No folder chosen yet. Android will ask for permission to write there.")
+            else fillIn(tr("Chosen folder: {name}"), "name" to localFolder),
+            button(tr("Choose folder"), palette.ink, palette) { localChoose() }, palette,
+        ))
+        column.addView(row(
+            tr("Save to local folder"),
+            tr("The page as a Markdown file in the chosen folder on this phone."),
+            button(tr("Save to local folder"), palette.ink, palette) { localSave() }, palette,
+        ))
+    }
+
+    /** Поле настройки с подписью сверху; правка сразу уходит вызывающему. */
+    private fun field(
+        palette: Palette, label: String, value: String, hintText: String,
+        password: Boolean = false, edited: (String) -> Unit,
+    ): View {
+        val box = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+        box.addView(context.label(label, fonts, palette.ink, 15f).apply {
+            setPadding(0, context.dp(10f), 0, 0)
+        })
+        box.addView(android.widget.EditText(context).apply {
+            setText(value)
+            hint = hintText
+            isSingleLine = true
+            typeface = fonts.regular
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            setTextColor(palette.ink)
+            setHintTextColor(palette.dim)
+            inputType = if (password) {
+                android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+            } else {
+                android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            }
+            addTextChangedListener(object : android.text.TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+                override fun afterTextChanged(s: android.text.Editable?) = edited(s?.toString()?.trim() ?: "")
+            })
+        })
+        return box
     }
 
     /**

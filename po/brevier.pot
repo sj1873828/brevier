@@ -1949,6 +1949,16 @@ msgid "TTS OFF"
 msgstr ""
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Save to WebDAV"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Save to local folder"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Share this page's notes"
 msgstr ""
 
@@ -2008,7 +2018,32 @@ msgid ""
 msgstr ""
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Set the WebDAV folder URL in Settings first"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Saved to WebDAV as {name}"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Not saved to WebDAV: the server answered {code}"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Not saved to WebDAV: the server did not answer"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Choose a local folder in Settings first"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Links from other apps now open in Brevier"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Chosen folder: {name}"
 msgstr ""
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
@@ -2135,6 +2170,48 @@ msgstr ""
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid ""
 "The list at brevier:history goes away, the address bar stops suggesting those pages, and the copies of what you read are deleted. Bookmarks, with their copies, and open tabs stay."
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Saving pages"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid ""
+"Save the page you are reading as Markdown, to a folder on your own WebDAV server or to a folder on this phone."
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "WebDAV folder URL"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "WebDAV user"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "WebDAV password"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid ""
+"The page as a Markdown file in the folder above. The password stays in the app's private storage on this phone."
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Local folder"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "No folder chosen yet. Android will ask for permission to write there."
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Choose folder"
+msgstr ""
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "The page as a Markdown file in the chosen folder on this phone."
 msgstr ""
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt

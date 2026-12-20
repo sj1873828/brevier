@@ -2079,6 +2079,16 @@ msgid "TTS OFF"
 msgstr "TTS OFF"
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Save to WebDAV"
+msgstr "Сохранить в WebDAV"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Save to local folder"
+msgstr "Сохранить в локальную папку"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Share this page's notes"
 msgstr "Поделиться заметками страницы"
 
@@ -2141,8 +2151,33 @@ msgstr ""
 "Список страниц исчезнет, адресная строка перестанет их подсказывать, а копии прочитанного будут удалены. Закладки и заметки с их копиями и открытые вкладки останутся."
 
 #: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Set the WebDAV folder URL in Settings first"
+msgstr "Сначала укажите URL папки WebDAV в настройках"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Saved to WebDAV as {name}"
+msgstr "Сохранено в WebDAV как {name}"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Not saved to WebDAV: the server answered {code}"
+msgstr "Не сохранено в WebDAV: сервер ответил {code}"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Not saved to WebDAV: the server did not answer"
+msgstr "Не сохранено в WebDAV: сервер не ответил"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+msgid "Choose a local folder in Settings first"
+msgstr "Сначала выберите локальную папку в настройках"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
 msgid "Links from other apps now open in Brevier"
 msgstr "Ссылки из других приложений теперь открываются в Brevier"
+
+#: android/app/src/main/java/io/github/gurov/brevier/MainActivity.kt
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Chosen folder: {name}"
+msgstr "Выбранная папка: {name}"
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "Close the list"
@@ -2282,6 +2317,48 @@ msgid ""
 "The list at brevier:history goes away, the address bar stops suggesting those pages, and the copies of what you read are deleted. Bookmarks, with their copies, and open tabs stay."
 msgstr ""
 "Список в brevier:history исчезнет, адресная строка перестанет подсказывать эти страницы, а копии прочитанного будут удалены. Закладки с их копиями и открытые вкладки останутся."
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Saving pages"
+msgstr "Сохранение страниц"
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid ""
+"Save the page you are reading as Markdown, to a folder on your own WebDAV server or to a folder on this phone."
+msgstr "Сохраняйте читаемую страницу в Markdown — в папку на вашем сервере WebDAV или в папку на этом телефоне."
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "WebDAV folder URL"
+msgstr "URL папки WebDAV"
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "WebDAV user"
+msgstr "Пользователь WebDAV"
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "WebDAV password"
+msgstr "Пароль WebDAV"
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid ""
+"The page as a Markdown file in the folder above. The password stays in the app's private storage on this phone."
+msgstr "Страница файлом Markdown в папке выше. Пароль остаётся в приватном хранилище приложения на этом телефоне."
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Local folder"
+msgstr "Локальная папка"
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "No folder chosen yet. Android will ask for permission to write there."
+msgstr "Папка ещё не выбрана. Android попросит разрешение на запись туда."
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "Choose folder"
+msgstr "Выбрать папку"
+
+#: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
+msgid "The page as a Markdown file in the chosen folder on this phone."
+msgstr "Страница файлом Markdown в выбранной папке этого телефона."
 
 #: android/app/src/main/java/io/github/gurov/brevier/Panels.kt
 msgid "{name}: {note}"
