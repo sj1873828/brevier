@@ -404,7 +404,10 @@ msgstr ""
     fn the_spanish_catalog_reads() {
         assert!(!Lang::Es.catalog().is_empty());
         assert_eq!(tr_in(Lang::Es, "Reload"), "Recargar");
-        assert_eq!(trn_in(Lang::Es, "{n} comment", "{n} comments", 1), "{n} comentario".replace("{n}", "1"));
+        assert_eq!(
+            trn_in(Lang::Es, "{n} comment", "{n} comments", 1),
+            "{n} comentario".replace("{n}", "1")
+        );
         assert_eq!(trn_in(Lang::Es, "{n} comment", "{n} comments", 5), "5 comentarios");
     }
 
