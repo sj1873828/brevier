@@ -408,7 +408,10 @@ msgstr ""
             trn_in(Lang::Es, "{n} comment", "{n} comments", 1),
             "{n} comentario".replace("{n}", "1")
         );
-        assert_eq!(trn_in(Lang::Es, "{n} comment", "{n} comments", 5), "5 comentarios");
+        assert_eq!(
+            trn_in(Lang::Es, "{n} comment", "{n} comments", 5),
+            "5 comentarios"
+        );
     }
 
     #[test]
